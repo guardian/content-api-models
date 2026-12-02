@@ -17,13 +17,6 @@ val scalaTestVersion = "3.2.20"
 val diffsonVersion = "4.7.0"
 val scalacheckVersion = "1.19.0"
 
-// support non-production release types
-val betaReleaseType = "beta"
-val betaReleaseSuffix = "-beta.0"
-val snapshotReleaseType = "snapshot"
-val snapshotReleaseSuffix = "-SNAPSHOT"
-
-
 lazy val artifactProductionSettings = Seq(
   scalaVersion := "2.13.14",
   // This old attempt to downgrade scrooge reserved word clashes is now insufficient... https://github.com/twitter/scrooge/issues/259#issuecomment-1900743695
