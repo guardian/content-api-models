@@ -15,7 +15,7 @@ val fezziwigVersion = "2.0.1"
 // dependency versions (for tests only)
 val scalaTestVersion = "3.2.20"
 val diffsonVersion = "4.7.0"
-val scalacheckVersion = "1.14.0"
+val scalacheckVersion = "1.19.0"
 
 // support non-production release types
 val betaReleaseType = "beta"
