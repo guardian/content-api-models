@@ -23,7 +23,7 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1.1.0
       - name: Build and Test
-        run: sbt -v +test
+        run: sbt -v ";+test ;typescript/compile"
       - name: Test Summary
         uses: test-summary/action@v2
         with:
