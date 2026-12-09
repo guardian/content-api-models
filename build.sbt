@@ -6,7 +6,6 @@ import sbtversionpolicy.withsbtrelease.ReleaseVersion
 // dependency versions
 val contentEntityVersion = "5.0.0"
 val contentAtomVersion = "16.0.0"
-val storyPackageVersion = "2.2.0"
 val thriftVersion = "0.24.0"
 val scroogeVersion = "22.1.0" // update plugins too if this version changes
 val circeVersion = "0.14.1"
@@ -15,13 +14,7 @@ val fezziwigVersion = "2.0.1"
 // dependency versions (for tests only)
 val scalaTestVersion = "3.2.20"
 val diffsonVersion = "4.7.0"
-
-// support non-production release types
-val betaReleaseType = "beta"
-val betaReleaseSuffix = "-beta.0"
-val snapshotReleaseType = "snapshot"
-val snapshotReleaseSuffix = "-SNAPSHOT"
-
+val scalacheckVersion = "1.19.0"
 
 lazy val artifactProductionSettings = Seq(
   scalaVersion := "2.13.14",
@@ -85,7 +78,6 @@ lazy val scala = Project(id = "content-api-models-scala", base = file("scala"))
     Compile / scroogeThriftOutputFolder  := sourceManaged.value / "thrift",
     Compile / scroogeThriftSourceFolder   := baseDirectory.value / "../models/src/main/thrift",
     Compile / scroogeThriftDependencies  ++= Seq(
-      "story-packages-model-thrift",
       "content-atom-model-thrift",
       "content-entity-thrift"
     ),
@@ -99,10 +91,10 @@ lazy val scala = Project(id = "content-api-models-scala", base = file("scala"))
       // Preserve Thrift HTTP transport; this client selects patched core5/core5-h2 5.4.3.
       "org.apache.httpcomponents.client5" % "httpclient5" % "5.6.3",
       "com.twitter" %% "scrooge-core" % scroogeVersion,
-      "com.gu" % "story-packages-model-thrift" % storyPackageVersion,
       "com.gu" % "content-atom-model-thrift" % contentAtomVersion,
       "com.gu" % "content-entity-thrift" % contentEntityVersion,
       "org.scalatest" %% "scalatest" % scalaTestVersion % Test,
+      "org.scalacheck" %% "scalacheck" % scalacheckVersion % Test
     )
   )
 
@@ -155,18 +147,15 @@ lazy val typescript = (project in file("ts"))
     Compile / scroogeThriftDependencies  ++= Seq(
       "content-entity-thrift",
       "content-atom-model-thrift",
-      "story-packages-model-thrift"
     ),
     scroogeTypescriptPackageMapping := Map(
       "content-entity-thrift" -> "@guardian/content-entity-model",
       "content-atom-model-thrift" -> "@guardian/content-atom-model",
-      "story-packages-model-thrift" -> "@guardian/story-packages-model"
     ),
     libraryDependencies ++= Seq(
       "org.apache.thrift" % "libthrift" % thriftVersion,
       "org.apache.httpcomponents.client5" % "httpclient5" % "5.6.3",
       "com.twitter" %% "scrooge-core" % scroogeVersion,
-      "com.gu" % "story-packages-model-thrift" % storyPackageVersion,
       "com.gu" % "content-atom-model-thrift" % contentAtomVersion,
       "com.gu" % "content-entity-thrift" % contentEntityVersion
     )
