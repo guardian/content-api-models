@@ -17,7 +17,7 @@ val diffsonVersion = "4.7.0"
 val scalacheckVersion = "1.19.0"
 
 lazy val artifactProductionSettings = Seq(
-  scalaVersion := "2.13.14",
+  scalaVersion := "2.13.18",
   // This old attempt to downgrade scrooge reserved word clashes is now insufficient... https://github.com/twitter/scrooge/issues/259#issuecomment-1900743695
   Compile / scroogeDisableStrict := true,
   // scrooge 21.3.0: Builds are now only supported for Scala 2.12+
