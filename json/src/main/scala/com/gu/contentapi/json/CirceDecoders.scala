@@ -173,6 +173,11 @@ object CirceDecoders {
   implicit val explainerAtomDecoder: Decoder[explainer.ExplainerAtom] = deriveDecoder
   implicit val ctaAtomDecoder: Decoder[cta.CTAAtom] = deriveDecoder
   implicit val interactiveTextDataTypeDecoder: Decoder[interactive.TextDataType] = deriveDecoder
+  implicit val interactiveRichTextDataTypeDecoder: Decoder[interactive.RichTextDataType] = deriveDecoder
+  implicit val interactiveNumberDataTypeDecoder: Decoder[interactive.NumberDataType] = deriveDecoder
+  implicit val interactiveEnumOptionDecoder: Decoder[interactive.EnumOption] = deriveDecoder
+  implicit val interactiveEnumDataTypeDecoder: Decoder[interactive.EnumDataType] = deriveDecoder
+  implicit val interactiveBooleanDataTypeDecoder: Decoder[interactive.BooleanDataType] = deriveDecoder
   implicit val interactiveDataTypeDecoder: Decoder[interactive.DataType] = deriveDecoder
   implicit val interactiveCustomDataDefinitionDecoder: Decoder[interactive.CustomDataDefinition] = deriveDecoder
   implicit val interactiveAtomDecoder: Decoder[interactive.InteractiveAtom] = deriveDecoder
