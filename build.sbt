@@ -5,7 +5,7 @@ import sbtversionpolicy.withsbtrelease.ReleaseVersion
 
 // dependency versions
 val contentEntityVersion = "5.0.0"
-val contentAtomVersion = "16.0.0"
+val contentAtomVersion = "16.1.0-PREVIEW.sbnew-data-types.2026-12-10T0950.9401d075"
 val thriftVersion = "0.24.0"
 val scroogeVersion = "22.1.0" // update plugins too if this version changes
 val circeVersion = "0.14.1"
