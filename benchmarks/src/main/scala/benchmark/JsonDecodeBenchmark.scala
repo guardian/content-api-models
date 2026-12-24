@@ -12,19 +12,6 @@ import io.circe.syntax._
 
 import io.circe.Json
 
-case class SearchResp(
-      status: String,
-      userTier: String,
-      total: Int,
-      startIndex: Int,
-      pageSize: Int,
-      currentPage: Int,
-      pages: Int,
-      orderBy: String,
-      results: List[Json]
-)
-case class WrappedLegacyResponse(response: SearchResp)
-
 @State(Scope.Thread)
 class JsonDecodeBenchmark {
 
