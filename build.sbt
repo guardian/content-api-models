@@ -89,7 +89,7 @@ lazy val scala = Project(id = "content-api-models-scala", base = file("scala"))
     libraryDependencies ++= Seq(
       "org.apache.thrift" % "libthrift" % thriftVersion,
       // Preserve Thrift HTTP transport; this client selects patched core5/core5-h2 5.4.3.
-      "org.apache.httpcomponents.client5" % "httpclient5" % "5.6.3",
+      "org.apache.httpcomponents.client5" % "httpclient5" % "5.6.6",
       "com.twitter" %% "scrooge-core" % scroogeVersion,
       "com.gu" % "content-atom-model-thrift" % contentAtomVersion,
       "com.gu" % "content-entity-thrift" % contentEntityVersion,
