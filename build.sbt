@@ -9,7 +9,7 @@ val contentAtomVersion = "16.1.0"
 val thriftVersion = "0.24.0"
 val scroogeVersion = "22.1.0" // update plugins too if this version changes
 val circeVersion = "0.14.1"
-val fezziwigVersion = "2.0.1"
+val fezziwigVersion = "3.0.0-PREVIEW.glbump-libthrift.2026-12-31T1029.ae82d8a5"
 
 // dependency versions (for tests only)
 val scalaTestVersion = "3.2.20"
